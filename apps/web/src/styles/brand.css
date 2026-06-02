@@ -1,0 +1,48 @@
+/*
+ * brand.css — WorkSync brand overrides
+ *
+ * Softens the default near-black foreground to a warm deep-ink tone
+ * so no surface ever reads as pure cold black.
+ * All values use the same warm terracotta/amber hue angle (15°/38°)
+ * to stay within the brand palette.
+ */
+
+:root {
+  /* Warm ink instead of near-black — L 8% → L 12% with more saturation */
+  --foreground:        15 28% 13%;
+  --card-foreground:   15 28% 13%;
+  --popover-foreground:15 28% 13%;
+
+  /* Muted foreground — slightly warmer, easier on the eye */
+  --muted-foreground:  15 14% 48%;
+
+  /* Softer border — less stark, still readable */
+  --border: 15 20% 88%;
+  --input:  15 20% 88%;
+
+  /* Soft shadow colour used via CSS var */
+  --shadow-warm: 15 30% 18%;
+
+  /* Table / surface tint */
+  --surface-tint: 15 30% 98%;
+}
+
+/*
+ * Global shadow utility: use  box-shadow: var(--card-shadow)
+ * instead of hsl(var(--foreground) / 0.06) in components.
+ * This keeps shadows warm and subtle at all times.
+ */
+:root {
+  --card-shadow:
+    0 1px 3px hsl(var(--shadow-warm) / 0.07),
+    0 2px 10px hsl(var(--shadow-warm) / 0.04);
+
+  --card-shadow-md:
+    0 2px 6px hsl(var(--shadow-warm) / 0.09),
+    0 4px 16px hsl(var(--shadow-warm) / 0.06);
+}
+
+/* Ensure table rows and cards never read stark */
+table tbody tr {
+  background-color: hsl(var(--card));
+}
